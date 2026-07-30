@@ -4,6 +4,7 @@ import "./globals.css";
 
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
+import TanstackProvider from "@/components/TanstackProvider/TanstackProvider";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -32,9 +33,11 @@ export default function RootLayout({
       className={`${fraunces.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans text-ink">
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <TanstackProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </TanstackProvider>
       </body>
     </html>
   );
