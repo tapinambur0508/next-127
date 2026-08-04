@@ -19,6 +19,14 @@ function Header() {
               </Link>
             </li>
             <li>
+              <Link
+                href="/notes/filters/all"
+                className="nav-link hover:text-ink"
+              >
+                Notes
+              </Link>
+            </li>
+            <li>
               <Link href="/profile" className="nav-link hover:text-ink">
                 Profile
               </Link>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { useParams } from "next/navigation";
+import Link from "next/link";
+import { useParams, useRouter } from "next/navigation";
 
 import { useQuery } from "@tanstack/react-query";
 
@@ -10,12 +11,17 @@ import { getNote } from "@/lib/api";
 function NoteDetailsClient() {
   const [isEdit, setIsEdit] = useState(false);
   const { noteId } = useParams<{ noteId: string }>();
+  const router = useRouter();
 
   const noteQ = useQuery({
     queryKey: ["note", noteId],
     queryFn: () => getNote(noteId),
     refetchOnMount: false,
   });
+
+  const handleBackClick = () => {
+    router.push("/notes");
+  };
 
   if (noteQ.isLoading) {
     return <p>Loading...</p>;
@@ -35,6 +41,8 @@ function NoteDetailsClient() {
           {isEdit !== true && (
             <button onClick={() => setIsEdit(true)}>Edit</button>
           )}
+          {/* <button onClick={handleBackClick}>Back</button> */}
+          <Link href="/notes">Back</Link>
         </h1>
 
         {isEdit ? (
