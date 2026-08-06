@@ -1,6 +1,7 @@
 import axios from "axios";
 
 import type { Note } from "@/types/note";
+import type { Category } from "@/types/category";
 
 const API = axios.create({
   baseURL: "https://next-v1-notes-api.goit.study",
@@ -29,5 +30,10 @@ export async function getNotes(
 
 export async function getNote(noteId: Note["id"]): Promise<Note> {
   const { data } = await API.get<Note>(`/notes/${noteId}`);
+  return data;
+}
+
+export async function getCategories(): Promise<Category[]> {
+  const { data } = await API.get<Category[]>("/categories");
   return data;
 }

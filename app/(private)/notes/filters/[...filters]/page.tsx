@@ -10,15 +10,21 @@ async function NoteFilters({ params }: NoteFiltersProps) {
   const { filters } = await params;
   const categoryId = filters[0] === "all" ? undefined : filters[0];
   const response = await getNotes(categoryId);
+  const title =
+    filters[0] === "all" ? "All notes" : `Notes · ${filters.join(", ")}`;
 
   return (
     <>
-      <h1>Note Filters by {filters.join(", ")}</h1>
+      <h1 className="font-[family-name:var(--font-fraunces)] text-4xl text-ink">
+        {title}
+      </h1>
 
       {response.notes.length > 0 ? (
-        <NoteList notes={response.notes} />
+        <div className="mt-8">
+          <NoteList notes={response.notes} />
+        </div>
       ) : (
-        <p>There are no notes</p>
+        <p className="mt-8 text-ink-soft">There are no notes</p>
       )}
     </>
   );
