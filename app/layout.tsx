@@ -18,8 +18,8 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "NoteHub",
-  description: "Capture thoughts, organize ideas, and stay in flow.",
+  title: "Test title",
+  description: "Test description",
 };
 
 export default function RootLayout({

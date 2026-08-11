@@ -18,13 +18,13 @@ function delay(ms: number) {
 export async function getNotes(
   categoryId?: string,
 ): Promise<{ notes: Note[]; total: number }> {
-  await delay(1000);
+  await delay(100);
   const { data } = await API.get<{ notes: Note[]; total: number }>("/notes", {
     params: {
       categoryId,
     },
   });
-  await delay(1000);
+  await delay(100);
   return data;
 }
 
