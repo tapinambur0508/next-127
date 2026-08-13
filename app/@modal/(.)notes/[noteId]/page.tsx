@@ -1,6 +1,7 @@
 import Modal from "@/components/Modal/Modal";
 
 import { getNote } from "@/lib/api";
+import { formatDate } from "@/lib/formatDate";
 
 interface NotePreviewProps {
   params: Promise<{ noteId: string }>;
@@ -19,7 +20,9 @@ async function NotePreview({ params }: NotePreviewProps) {
       <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-5 text-sm">
         <span className="font-medium text-leaf">{note.category.name}</span>
         <span className="text-ink-soft/50">|</span>
-        <time className="text-ink-soft">{note.createdAt}</time>
+        <time dateTime={note.createdAt} className="text-ink-soft">
+          {formatDate(note.createdAt)}
+        </time>
       </div>
     </Modal>
   );

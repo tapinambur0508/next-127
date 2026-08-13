@@ -54,9 +54,7 @@ function Modal({ children }: ModalProps) {
           Close
         </button>
 
-        <div className="pr-12 [&_h1]:font-[family-name:var(--font-fraunces)] [&_h1]:text-3xl [&_h1]:text-ink [&_p]:mt-4 [&_p]:leading-relaxed [&_p]:text-ink-soft [&_span]:mt-6 [&_span]:inline-block [&_span]:text-sm [&_span]:font-medium [&_span]:text-leaf [&_time]:text-sm [&_time]:text-ink-soft">
-          {children}
-        </div>
+        <div className="pr-12">{children}</div>
       </div>
     </div>
   );

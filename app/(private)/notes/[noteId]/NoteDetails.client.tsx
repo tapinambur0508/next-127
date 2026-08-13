@@ -7,6 +7,7 @@ import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 
 import { getNote } from "@/lib/api";
+import { formatDate } from "@/lib/formatDate";
 
 function NoteDetailsClient() {
   const [isEdit, setIsEdit] = useState(false);
@@ -121,7 +122,9 @@ function NoteDetailsClient() {
                 {note.category.name}
               </span>
               <span className="text-ink-soft/50">|</span>
-              <time className="text-ink-soft">{note.createdAt}</time>
+              <time dateTime={note.createdAt} className="text-ink-soft">
+                {formatDate(note.createdAt)}
+              </time>
             </div>
           </>
         )}

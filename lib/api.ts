@@ -1,6 +1,6 @@
 import axios from "axios";
 
-import type { Note } from "@/types/note";
+import type { Note, CreateNotePayload } from "@/types/note";
 import type { Category } from "@/types/category";
 
 const API = axios.create({
@@ -30,6 +30,15 @@ export async function getNotes(
 
 export async function getNote(noteId: Note["id"]): Promise<Note> {
   const { data } = await API.get<Note>(`/notes/${noteId}`);
+  return data;
+}
+
+export async function createNote(payload: CreateNotePayload): Promise<Note> {
+  const { data } = await API.post("/notes", payload, {
+    headers: {
+      "Content-Type": "application/json",
+    },
+  });
   return data;
 }
 
