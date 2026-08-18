@@ -36,6 +36,19 @@ function Header() {
                 Control panel
               </Link>
             </li>
+            <li>
+              <Link href="/sign-in" className="nav-link hover:text-ink">
+                Sign in
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/sign-up"
+                className="bg-leaf px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-leaf-bright"
+              >
+                Sign up
+              </Link>
+            </li>
           </ul>
         </nav>
       </div>
