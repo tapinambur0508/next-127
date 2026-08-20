@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import UserMenu from "./UserMenu.client";
+
 function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/80 backdrop-blur-md">
@@ -27,28 +29,11 @@ function Header() {
               </Link>
             </li>
             <li>
-              <Link href="/profile" className="nav-link hover:text-ink">
-                Profile
-              </Link>
-            </li>
-            <li>
               <Link href="/control-panel" className="nav-link hover:text-ink">
                 Control panel
               </Link>
             </li>
-            <li>
-              <Link href="/sign-in" className="nav-link hover:text-ink">
-                Sign in
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/sign-up"
-                className="bg-leaf px-4 py-2 text-sm font-semibold text-paper transition-colors hover:bg-leaf-bright"
-              >
-                Sign up
-              </Link>
-            </li>
+            <UserMenu />
           </ul>
         </nav>
       </div>

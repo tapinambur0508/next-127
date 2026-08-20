@@ -3,9 +3,7 @@ import { cookies } from "next/headers";
 
 import { parseCookie } from "cookie";
 
-import { API } from "../../api";
-
-import type { ApiError } from "../../api";
+import { API, type ApiError } from "../../api";
 
 export async function POST(request: NextRequest) {
   try {

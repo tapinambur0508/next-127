@@ -5,11 +5,17 @@ import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
+import { login, type ApiError } from "@/lib/api";
+
+import { useAuthStore } from "@/stores/authStore";
+
 const SignIn = () => {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const router = useRouter();
+
+  const setUser = useAuthStore((state) => state.setUser);
 
   const handleSubmit = async (formData: FormData) => {
     const email = formData.get("email") as string;
@@ -17,6 +23,20 @@ const SignIn = () => {
 
     setError("");
     setIsLoading(true);
+
+    try {
+      const user = await login({ email, password });
+
+      setUser(user);
+
+      router.push("/profile");
+    } catch (error) {
+      setError(
+        (error as ApiError).response?.data.error ?? (error as ApiError).message,
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
